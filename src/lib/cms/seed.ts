@@ -1,7 +1,7 @@
 import "server-only";
 import { connectDb, now, J } from "./db";
 import { hashPassword } from "./auth";
-import { Category, Product, NavItem, BlogPost, SiteContent, Setting, User, nextId } from "./models";
+import { Category, Product, NavItem, BlogPost, SiteContent, Setting, User, Counter, nextId } from "./models";
 import * as HomeDefaults from "./defaults-home";
 import * as PageDefaults from "./defaults-pages";
 import { categories as staticCategories, products as staticProducts } from "@/lib/data/products";
@@ -128,7 +128,32 @@ export async function seedNavigation() {
   legalNav.forEach((l, i) => {
     rows.push({ location: "legal", label: l.label, href: l.href, note: null, heading: null, mega: "", sort: (i + 1) * 10, visible: 1 });
   });
-  for (const r of rows) await NavItem.create({ _id: await nextId("nav_items"), ...r });
+  // Several build workers / serverless cold starts can get past the check above
+  // at the same time. Fixed ids give INSERT OR IGNORE semantics, so the menu is
+  // stored once however many of them race. The ids are reserved first so links
+  // added later from the console never collide with them.
+  await Counter.updateOne({ _id: "nav_items" }, { $max: { seq: rows.length } }, { upsert: true }).exec();
+  await NavItem.bulkWrite(
+    rows.map((r, i) => ({ updateOne: { filter: { _id: i + 1 }, update: { $setOnInsert: r }, upsert: true } })),
+    { ordered: false }
+  );
+}
+
+/** Removes the extra copies of each menu link left behind by the earlier, racy seeding. */
+async function removeDuplicateNavItems() {
+  // Visible links first, then menu order: the copy visitors already see first is
+  // the one that stays, so labels, URLs and order are unchanged.
+  const items = await NavItem.find().sort({ visible: -1, sort: 1, _id: 1 }).exec();
+  const seen = new Set<string>();
+  const extras: number[] = [];
+  for (const n of items) {
+    const key = JSON.stringify([n.location, n.heading || "", n.label, n.href]);
+    if (seen.has(key)) extras.push(n._id);
+    else seen.add(key);
+  }
+  if (!extras.length) return;
+  await NavItem.deleteMany({ _id: { $in: extras } }).exec();
+  console.log(`[cms] removed ${extras.length} duplicate nav items`);
 }
 
 export async function seedBlogIfEmpty() {
@@ -168,13 +193,18 @@ export async function ensureSeed() {
   } catch {
     /* ignore */
   }
+  // "1" = seeded before the duplicate-menu fix, "2" = seeded and de-duplicated.
+  // The clean-up therefore runs once per database and never touches later edits.
   const seeded = await Setting.findById("seeded").select("value").exec();
-  if (seeded) return;
-  await seedContentDefaults();
-  await seedCategoriesAndProducts();
-  await seedNavigation();
-  await seedBlogIfEmpty();
-  await Setting.findOneAndUpdate({ _id: "seeded" }, { $set: { value: "1", updated_at: now() } }, { upsert: true }).exec();
+  if (seeded?.value === "2") return;
+  if (!seeded) {
+    await seedContentDefaults();
+    await seedCategoriesAndProducts();
+    await seedNavigation();
+    await seedBlogIfEmpty();
+  }
+  await removeDuplicateNavItems();
+  await Setting.findOneAndUpdate({ _id: "seeded" }, { $set: { value: "2", updated_at: now() } }, { upsert: true }).exec();
 }
 
 /* ------------------------------------------------------------------ */
