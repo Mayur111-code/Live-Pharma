@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUp, ArrowUpRight } from "lucide-react";
-import { LogoMark } from "@/components/shared/Logo";
 
 export type FooterProps = {
   site: { name: string; developerName: string };
@@ -40,10 +40,15 @@ export default function Footer({ site, contact, social, footerNav, legalNav, foo
       <div className="wrap grid grid-cols-12 gap-x-6 gap-y-12 pb-16 pt-16 lg:gap-x-10 lg:pb-20 lg:pt-20">
         {/* contact column */}
         <div className="col-span-12 lg:col-span-4">
-          <div className="flex items-center gap-3">
-            <LogoMark className="h-[22px]" />
-            <span className="font-sans text-[15px] font-extrabold uppercase leading-none tracking-[0.26em]">{site.name}</span>
-          </div>
+          <Link href="/" aria-label="LIVE PHARMA — home" className="inline-flex items-center">
+            <Image
+              src="/images/live-pharma-official.png"
+              alt="LIVE PHARMA — Quality. Reliability. Innovation. Delivered Worldwide."
+              width={900}
+              height={381}
+              className="h-auto max-h-[58px] w-[clamp(142px,18vw,170px)] object-contain"
+            />
+          </Link>
           <p className="mt-6 max-w-[340px] font-display text-[1.7rem] italic leading-snug text-ivory/85">
             {footer.tagline || site.name}
           </p>
@@ -124,15 +129,15 @@ export default function Footer({ site, contact, social, footerNav, legalNav, foo
         </div>
       </div>
 
-      {/* oversized wordmark */}
-      <div className="relative select-none overflow-hidden border-t border-ivory/[0.07]" aria-hidden="true">
-        <p
-          className="flex items-center justify-center gap-[0.06em] whitespace-nowrap px-2 pt-5 font-sans font-extrabold uppercase leading-[0.82] tracking-[-0.03em] text-ivory/[0.92]"
-          style={{ fontSize: "clamp(2.6rem, 11.2vw, 13rem)" }}
-        >
-          Live<span className="-translate-y-[0.06em] text-teal-bright">·</span>Pharma
-        </p>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink-950/90 to-transparent" />
+      {/* supplied horizontal brand logo */}
+      <div className="flex justify-center border-t border-ivory/[0.07] px-5 py-6 sm:px-8 sm:py-8">
+        <Image
+          src="/images/live-pharma-horizontal.png"
+          alt="LIVE PHARMA — Quality. Reliability. Innovation. Delivered Worldwide."
+          width={900}
+          height={184}
+          className="h-auto w-full max-w-[900px] object-contain"
+        />
       </div>
 
       {/* bottom bar */}
