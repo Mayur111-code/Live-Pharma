@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, X } from "lucide-react";
 import type { ProductCategory } from "@/lib/types";
 import { lockScroll } from "@/components/providers/SmoothScroll";
-import { LogoMark } from "@/components/shared/Logo";
+import Image from "next/image";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -47,10 +47,15 @@ export default function MobileMenu({
           aria-label="Navigation menu"
         >
           <div className="flex h-[var(--header-h)] items-center justify-between px-5">
-            <span className="inline-flex items-center gap-3">
-              <LogoMark className="h-[20px]" />
-              <span className="font-sans text-[14px] font-extrabold uppercase tracking-[0.26em]">Live Pharma</span>
-            </span>
+            <Link href="/" onClick={onClose} aria-label="LIVE PHARMA — home" className="inline-flex items-center">
+              <Image
+                src="/images/live-pharma-official.png"
+                alt="LIVE PHARMA — Quality. Reliability. Innovation. Delivered Worldwide."
+                width={900}
+                height={381}
+                className="h-auto max-h-[54px] w-[132px] object-contain"
+              />
+            </Link>
             <button
               onClick={onClose}
               aria-label="Close menu"
