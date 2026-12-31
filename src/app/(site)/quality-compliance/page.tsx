@@ -152,7 +152,6 @@ export default async function QualityPage() {
           <Reveal className="mt-12 flex flex-wrap items-center gap-6" delay={0.15}>
             <Link href="/request-a-quote" className="btn btn-teal">
               <span className="btn-label">{c.process.ctaLabel || "Put it to the test"}</span>
-              <span className="btn-label-ghost" aria-hidden="true">{c.process.ctaLabel || "Put it to the test"}</span>
               <span className="btn-arrow">
                 <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
                 <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />

@@ -44,7 +44,6 @@ export default async function PrimaryCTA({
         <Reveal className="mt-9 flex flex-col items-center gap-3.5 sm:flex-row" delay={0.2}>
           <Link href="/request-a-quote" className="btn btn-teal">
             <span className="btn-label">Request a Quote</span>
-            <span className="btn-label-ghost" aria-hidden="true">Request a Quote</span>
             <span className="btn-arrow">
               <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
               <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
@@ -52,7 +51,6 @@ export default async function PrimaryCTA({
           </Link>
           <Link href="/contact" className="btn btn-ghost !text-ivory">
             <span className="btn-label">Contact the desk</span>
-            <span className="btn-label-ghost" aria-hidden="true">Contact the desk</span>
           </Link>
         </Reveal>
         <Reveal className="mt-10 text-[12px] text-silver" delay={0.28} y={16}>

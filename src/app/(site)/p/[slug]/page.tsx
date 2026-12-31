@@ -145,13 +145,11 @@ export default async function CustomPage({ params }: { params: Promise<{ slug: s
                     {b.href.startsWith("/") ? (
                       <Link href={b.href} className="btn btn-teal shrink-0">
                         <span className="btn-label">{b.label}</span>
-                        <span className="btn-label-ghost" aria-hidden="true">{b.label}</span>
                         <span className="btn-arrow"><ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} /><ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} /></span>
                       </Link>
                     ) : (
                       <a href={b.href} className="btn btn-teal shrink-0">
                         <span className="btn-label">{b.label}</span>
-                        <span className="btn-label-ghost" aria-hidden="true">{b.label}</span>
                         <span className="btn-arrow"><ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} /><ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} /></span>
                       </a>
                     )}

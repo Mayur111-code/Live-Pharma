@@ -81,7 +81,6 @@ export default async function AboutPage() {
             <Reveal className="mt-9 flex flex-wrap gap-4" delay={0.16}>
               <Link href="/products" className="btn btn-dark !h-[52px] !px-7">
                 <span className="btn-label">Explore products</span>
-                <span className="btn-label-ghost" aria-hidden="true">Explore products</span>
                 <span className="btn-arrow">
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />

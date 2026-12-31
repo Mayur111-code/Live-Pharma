@@ -383,7 +383,6 @@ export default function QuoteForm({
             ) : (
               <>
                 <span className="btn-label">Submit Enquiry</span>
-                <span className="btn-label-ghost" aria-hidden="true">Submit Enquiry</span>
                 <span className="btn-arrow">
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />

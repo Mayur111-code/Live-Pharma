@@ -104,7 +104,6 @@ export default async function ResourceArticle({ params }: { params: Promise<{ sl
                   <p className="eyebrow text-ink/45">Have a matching requirement?</p>
                   <Link href="/request-a-quote" className="btn btn-dark mt-4 !h-[48px] !w-full !px-6">
                     <span className="btn-label">Request a Quote</span>
-                    <span className="btn-label-ghost" aria-hidden="true">Request a Quote</span>
                   </Link>
                 </div>
               </div>

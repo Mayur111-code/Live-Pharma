@@ -195,7 +195,6 @@ export default function ProductEnquiryForm({ category, products }: { category: P
       <div className="flex flex-wrap items-center gap-5">
         <button type="submit" disabled={status === "submitting"} className="btn btn-teal disabled:cursor-not-allowed disabled:opacity-70">
           <span className="btn-label">{status === "submitting" ? "Sending…" : "Send product enquiry"}</span>
-          <span className="btn-label-ghost" aria-hidden="true">{status === "submitting" ? "Sending…" : "Send product enquiry"}</span>
           <span className="btn-arrow">
             {status === "submitting" ? <Loader2 className="h-[17px] w-[17px] animate-spin" /> : <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />}
             {status === "submitting" ? <Loader2 className="h-[17px] w-[17px] animate-spin" /> : <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />}
