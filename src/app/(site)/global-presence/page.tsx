@@ -99,7 +99,6 @@ export default async function GlobalPresencePage() {
             <Reveal className="mt-10 flex flex-wrap gap-4" delay={0.12}>
               <Link href="/request-a-quote" className="btn btn-dark !h-[52px] !px-7">
                 <span className="btn-label">Check your destination</span>
-                <span className="btn-label-ghost" aria-hidden="true">Check your destination</span>
                 <span className="btn-arrow">
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />
                   <ArrowUpRight className="h-4 w-4" strokeWidth={2} />

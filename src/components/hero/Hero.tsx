@@ -313,7 +313,6 @@ export default function Hero({ content, categories }: { content: HeroContent; ca
             <div data-hero-fade className="flex flex-wrap items-center gap-3.5 opacity-0">
               <Link href={content?.ctaPrimary?.href || "/products"} className="btn btn-primary">
                 <span className="btn-label">{content?.ctaPrimary?.label || "Explore the Universe"}</span>
-                <span className="btn-label-ghost" aria-hidden="true">{content?.ctaPrimary?.label || "Explore the Universe"}</span>
                 <span className="btn-arrow">
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
@@ -321,7 +320,6 @@ export default function Hero({ content, categories }: { content: HeroContent; ca
               </Link>
               <Link href={content?.ctaSecondary?.href || "/request-a-quote"} className="btn btn-ghost !text-ivory">
                 <span className="btn-label">{content?.ctaSecondary?.label || "Request a Quote"}</span>
-                <span className="btn-label-ghost" aria-hidden="true">{content?.ctaSecondary?.label || "Request a Quote"}</span>
               </Link>
             </div>
           </div>

@@ -27,7 +27,6 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
             </button>
             <Link href="/" className="btn btn-ghost !text-ivory">
               <span className="btn-label">Back to home</span>
-              <span className="btn-label-ghost" aria-hidden="true">Back to home</span>
             </Link>
           </div>
         </div>

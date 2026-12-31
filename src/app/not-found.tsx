@@ -23,7 +23,6 @@ export default function NotFound() {
           <div className="mt-9 flex flex-wrap items-center gap-3.5">
             <Link href="/" className="btn btn-primary">
               <span className="btn-label">Back to home</span>
-              <span className="btn-label-ghost" aria-hidden="true">Back to home</span>
               <span className="btn-arrow">
                 <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
                 <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
@@ -31,7 +30,6 @@ export default function NotFound() {
             </Link>
             <Link href="/products" className="btn btn-ghost !text-ivory">
               <span className="btn-label">Search products</span>
-              <span className="btn-label-ghost" aria-hidden="true">Search products</span>
             </Link>
           </div>
         </div>

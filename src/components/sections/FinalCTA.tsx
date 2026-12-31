@@ -107,7 +107,6 @@ export default function FinalCTA({ content }: { content?: FinalCtaContent }) {
         <Reveal className="mt-11 flex flex-col items-center gap-4 sm:flex-row" delay={0.22}>
           <Link href={c.ctaPrimary.href || "/request-a-quote"} className="btn btn-teal !h-[62px] !px-9">
             <span className="btn-label">{c.ctaPrimary.label || "Request a Quote"}</span>
-            <span className="btn-label-ghost" aria-hidden="true">{c.ctaPrimary.label || "Request a Quote"}</span>
             <span className="btn-arrow">
               <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
               <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
@@ -115,7 +114,6 @@ export default function FinalCTA({ content }: { content?: FinalCtaContent }) {
           </Link>
           <a href={c.ctaSecondary.href || "mailto:sales@livepharma.in"} className="btn btn-ghost !h-[62px] !px-9 !text-ivory">
             <span className="btn-label">{c.ctaSecondary.label || "Write to the desk"}</span>
-            <span className="btn-label-ghost" aria-hidden="true">{c.ctaSecondary.label || "Write to the desk"}</span>
           </a>
         </Reveal>
 

@@ -181,7 +181,6 @@ export default function ContactForm({ email }: { email: string }) {
             ) : (
               <>
                 <span className="btn-label">Send Message</span>
-                <span className="btn-label-ghost" aria-hidden="true">Send Message</span>
                 <span className="btn-arrow">
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
                   <ArrowUpRight className="h-[17px] w-[17px]" strokeWidth={2} />
